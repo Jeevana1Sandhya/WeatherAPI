@@ -1,5 +1,4 @@
-const api = 'https://api.openweathermap.org/data/2.5/weather?q={city name}&appid={016a938dfb55d7c20f8c495b9f5d5570}'
-
+import { api } from './module.js';
 const inputValue = document.querySelector('#input');
 
 const windspeed = document.querySelector('.windspeed');
@@ -10,7 +9,7 @@ function input_city(e){
     e.preventDefault();
     const word = document.querySelector('#inputValue').value;
     console.log(word);
-    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${word}&appid=016a938dfb55d7c20f8c495b9f5d5570`)
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${word}&appid=${api}`)
     .then((res)=>{
         return res.json();
     })
